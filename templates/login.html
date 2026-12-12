@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#060607">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS GLORY BD — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+/* ===== NEXUS GLORY BD design system · base ===== */
+:root{
+  --bg:#060607;--surface:rgba(255,255,255,.035);--surface-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.16);
+  --text:#f4f4f5;--dim:#a1a1aa;--muted:#6b6b75;
+  --accent:#ff2a4d;--accent-2:#2f7bff;--gold:#7db4ff;
+  --green:#34d399;--cyan:#5eead4;--amber:#fbbf24;--red:#f87171;
+  --ease:cubic-bezier(.2,.8,.2,1);--radius:18px;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;background:var(--bg)}
+html,body{min-height:100%}
+body{position:relative;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 34% at 14% 8%,rgba(255,42,77,.14),transparent 70%),
+    radial-gradient(34% 30% at 88% 18%,rgba(47,123,255,.09),transparent 70%),
+    radial-gradient(44% 38% at 62% 96%,rgba(94,234,212,.06),transparent 70%);
+  animation:aurora 24s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.07)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheen{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 currentColor}70%,100%{box-shadow:0 0 0 7px transparent}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes dashFlow{to{stroke-dashoffset:-220}}
+button,input,select,textarea,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{cursor:not-allowed;opacity:.5}
+input,textarea{-webkit-appearance:none;appearance:none}
+::selection{background:rgba(255,42,77,.38)}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:9px}
+
+/* Buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:9px 15px;border-radius:12px;border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));font-size:12px;font-weight:700;letter-spacing:.01em;text-decoration:none;transition:transform .2s var(--ease),border-color .2s,box-shadow .25s,background .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.btn:hover::after{transform:translateX(120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.3)}
+.btn:active{transform:scale(.97)}
+.btn.small{min-height:32px;padding:6px 11px;font-size:11px;border-radius:10px}
+.btn.primary,.btn-gold,.btn-violet,.lg-btn,.notice-btn,.squad-download-btn,.jxe-pop-btn.ok,.primary-grad{background:linear-gradient(120deg,#ff2a4d 0%,#a53bff 48%,#2f7bff 100%);color:#140607!important;border-color:transparent;box-shadow:0 12px 30px -12px rgba(255,42,77,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.primary:hover,.btn-gold:hover,.btn-violet:hover,.lg-btn:hover,.notice-btn:hover,.squad-download-btn:hover{box-shadow:0 18px 40px -12px rgba(255,42,77,.9),inset 0 1px 0 rgba(255,255,255,.4);border-color:transparent}
+.btn-danger,.btn.danger{color:#fca5a5!important;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+button:not([class]){padding:9px 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);font-weight:700;transition:transform .2s var(--ease),background .2s}
+button:not([class]):hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+
+/* Inputs: 16px prevents Android/iOS focus-zoom */
+input[type=text],input[type=password],input[type=number],input[type=search],input[type=email],textarea{font-size:16px}
+
+@media (max-width:700px){
+  body::before{animation:none}
+  .btn,button:not([class]){min-height:44px}
+  .btn.small{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ===== Member sign-in ===== */
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:20px}
+.card{width:100%;max-width:430px;padding:38px 34px;border-radius:24px;background:linear-gradient(170deg,rgba(255,255,255,.07),rgba(255,255,255,.012));border:1px solid var(--line-2);box-shadow:0 40px 100px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:rise .7s var(--ease) both}
+.card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent)}
+.logo-row{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.logo-box{width:54px;height:54px;flex-shrink:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px -10px rgba(255,42,77,.6);background:#0b0b0e}
+.logo-box img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06)}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(90deg,#fff,#fff 40%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{margin-top:3px;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.tabs{display:flex;gap:6px;padding:5px;margin-bottom:20px;border-radius:15px;background:rgba(0,0,0,.4);border:1px solid var(--line)}
+.tab{flex:1;min-height:44px;border-radius:11px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .25s,background .25s,box-shadow .25s}
+.tab:hover{color:var(--text)}
+.tab.active{color:#140607;background:linear-gradient(120deg,#ff2a4d,#a53bff 48%,#2f7bff);box-shadow:0 10px 24px -10px rgba(255,42,77,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.field{position:relative;margin-bottom:12px}
+.field>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none;transition:color .2s}
+.field:focus-within>i{color:var(--accent-2)}
+.field input{width:100%;height:52px;padding:0 16px 0 44px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid var(--line-2);font-size:16px;transition:border-color .2s,box-shadow .2s,background .2s}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{outline:none;border-color:rgba(47,123,255,.6);box-shadow:0 0 0 4px rgba(47,123,255,.12);background:rgba(0,0,0,.6)}
+#confirm-field{display:none}
+form .btn#submit-btn{width:100%;min-height:52px;margin-top:10px;border-radius:15px;font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+.err{min-height:16px;margin-top:12px;text-align:center;font-size:12px;font-weight:700;color:#fca5a5}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:600px){
+  body{padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+  .card{padding:28px 22px 22px;border-radius:22px;max-width:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(170deg,#1b1b21,#0d0d10)}
+  .logo-row{gap:11px;margin-bottom:22px}
+  .logo-box{width:48px;height:48px;border-radius:14px}
+  .brand-name{font-size:17px;letter-spacing:.12em}
+  .tabs{margin-bottom:18px}.tab{min-height:48px}
+  .field input{height:56px}
+  form .btn#submit-btn{min-height:56px}
+  .foot{margin-top:18px;padding-top:14px;font-size:8.5px;letter-spacing:.14em}
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="nexus-skin">
+/* ===== NEXUS GLORY BD · Duel layout skin (visual only) ===== */
+:root{--bg:#05040a;--surface:rgba(18,14,34,.62);--surface-2:rgba(30,22,56,.7);--line:rgba(255,255,255,.09);--line-2:rgba(160,150,255,.28);
+--text:#f3f1ff;--dim:#b4b0d4;--muted:#7a76a0;--accent:#ff2a4d;--accent-2:#2f7bff;--gold:#7db4ff;--red:#ff5d78;--cyan:#6fd3ff;
+--radius:18px;--shadow:0 22px 50px -22px rgba(0,0,0,.95);--nx-grad:linear-gradient(100deg,#ff2a4d 0%,#a53bff 50%,#2f7bff 100%);
+--nx-cut:18px 4px 18px 4px}
+*{font-family:"Chakra Petch",Inter,system-ui,sans-serif}
+.fa-solid,.fas,.fa-regular{font-family:"Font Awesome 6 Free"!important}.fa-brands,.fab{font-family:"Font Awesome 6 Brands"!important}
+html,body{background:var(--bg)}
+body::before{background:radial-gradient(46vmax 46vmax at 0% 0%,rgba(255,42,77,.32),transparent 62%),radial-gradient(46vmax 46vmax at 100% 0%,rgba(47,123,255,.32),transparent 62%),radial-gradient(60vmax 40vmax at 50% 115%,rgba(120,60,255,.2),transparent 70%)!important;filter:none!important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.025) 46px 47px);-webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%)}
+/* ---- panels: blade corners + red/blue edge strip ---- */
+.card,.guild-card,.stat-box,.clan-hero,.clan-map-wrap,.glory-chart-card,.gc-bot-tile,.admin-intro,.modal,.modal-box,.buy-banner{
+ border-radius:var(--nx-cut)!important;border:1px solid rgba(150,130,255,.16)!important;box-shadow:var(--shadow)!important;
+ background:linear-gradient(#ff2a4d,#2f7bff) left/3px 100% no-repeat,linear-gradient(160deg,rgba(255,42,77,.06),rgba(16,12,32,.8) 40%,rgba(47,123,255,.07))!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card:hover,.guild-card:hover{border-color:rgba(170,140,255,.4)!important}
+.card-head{padding-bottom:12px;border-bottom:1px solid var(--line);background:var(--nx-grad) left bottom/70px 2px no-repeat}
+.card-title{font-size:15px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase}
+.card-ic{border-radius:0!important;width:38px!important;height:38px!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--nx-grad)!important;color:#fff!important}
+.stat-box .val,.big-num{font-weight:700;font-size:1.7em;background:var(--nx-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-box .lbl{letter-spacing:.1em;text-transform:uppercase}
+/* ---- buttons: slanted blades ---- */
+.btn,.lg-btn,.notice-btn,.squad-download-btn{border-radius:0!important;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-inline:22px!important;border:0!important;background:rgba(255,255,255,.07);font-weight:700!important;letter-spacing:.06em;text-transform:uppercase}
+.btn.primary,.btn-gold,.btn-violet,.lg-btn,.notice-btn,.squad-download-btn,.jxe-pop-btn.ok,.primary-grad{background:var(--nx-grad)!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.btn:hover{filter:brightness(1.15)}
+.btn-danger,.btn.danger{background:rgba(255,42,77,.18)!important;color:#ff9db0!important}
+.launch-step.current span{color:#fff!important}
+/* ---- inputs: flat fields with accent foot ---- */
+input,select,textarea{background:rgba(8,6,18,.75)!important;color:var(--text)!important;border:1px solid rgba(150,130,255,.2)!important;border-bottom:2px solid #5a4bff!important;border-radius:6px 14px 6px 14px!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#8a6bff!important;border-bottom-color:#ff2a4d!important;box-shadow:0 8px 22px -12px #2f7bff!important}
+::placeholder{color:#6f6a96!important}
+/* ---- top bar ---- */
+.topbar,.tb,.top{background:linear-gradient(90deg,rgba(255,42,77,.16),rgba(8,6,18,.85) 38%,rgba(8,6,18,.85) 62%,rgba(47,123,255,.16))!important;border-bottom:2px solid transparent!important;border-image:var(--nx-grad) 1;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tb-logo,.logo,.logo-box,.lg-ic,.tb-ic{border-radius:50%!important;border:2px solid #8a6bff!important;background:#0a0814!important;box-shadow:-4px 0 16px -4px #ff2a4d,4px 0 16px -4px #2f7bff!important}
+.tb-logo img,.logo img,.logo-box img,.lg-ic img,.tb-ic img{border-radius:50%}
+.tb-brand,.brand-name{font-weight:700!important;letter-spacing:.18em!important;background:var(--nx-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.tb-brand span{background:none!important;-webkit-text-fill-color:#fff}
+.brand h1{font-weight:700;letter-spacing:.16em}
+.tb-pill{border-radius:0!important;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+/* ---- navigation: floating dock (mobile) / side rail (desktop) ---- */
+.nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;padding:6px!important;border-radius:22px!important;border:1px solid rgba(150,130,255,.3)!important;background:rgba(10,8,22,.82)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 18px 40px -12px #000,0 0 30px -10px rgba(138,107,255,.5)!important}
+.nav-btn{border-radius:16px!important;font-weight:700!important;letter-spacing:.06em}
+.nav-btn.active{background:linear-gradient(180deg,rgba(255,42,77,.22),rgba(47,123,255,.22))!important;box-shadow:inset 0 -3px 0 #8a6bff}
+.nav-btn.active i{color:#fff!important;filter:drop-shadow(0 0 8px #8a6bff)}
+@media(min-width:900px){
+ body:has(.nav){padding-left:96px}
+ .nav{left:0!important;right:auto!important;top:0;bottom:0!important;width:84px;flex-direction:column!important;justify-content:flex-start!important;gap:10px!important;padding:96px 8px 20px!important;border-radius:0 26px 26px 0!important;border-left:0!important}
+ .nav-btn{flex:0 0 auto!important;width:100%;min-height:62px!important}
+ .shell{padding-bottom:40px!important}
+}
+/* ---- login: centered hero card ---- */
+body>.card{border-radius:0!important;clip-path:polygon(0 22px,22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px));background:linear-gradient(160deg,rgba(255,42,77,.14),rgba(12,9,26,.94) 45%,rgba(47,123,255,.16))!important;border:0!important;padding-top:34px}
+.logo-row{flex-direction:column;text-align:center;gap:12px!important}
+.logo-row .logo-box{width:112px!important;height:112px!important;position:relative}
+.logo-box::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff2a4d,#a53bff,#2f7bff,#ff2a4d);-webkit-mask:radial-gradient(circle,transparent 64%,#000 66%);mask:radial-gradient(circle,transparent 64%,#000 66%);animation:nxspin 7s linear infinite}
+@keyframes nxspin{to{transform:rotate(360deg)}}
+.logo-row .brand-name{font-size:22px!important}
+.tabs{border-radius:0!important;background:rgba(255,255,255,.04)!important}
+.tab{border-radius:0!important;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font-weight:700}
+.tab.active{background:var(--nx-grad)!important;color:#fff!important}
+/* ---- misc ---- */
+button{font-weight:600}button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid #8a6bff;outline-offset:2px}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:linear-gradient(#ff2a4d,#2f7bff);border-radius:9px}::-webkit-scrollbar-track{background:#0a0814}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-row">
+        <div class="logo-box"><img src="../assets/guild-emblem.png" alt=""></div>
+        <div>
+            <div class="brand-name">NEXUS GLORY BD</div>
+            <div class="brand-sub">Bot Control Panel</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('login',this)">Login</button>
+        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+        <div class="field"><i class="fa-solid fa-user"></i>
+            <input id="username" type="text" placeholder="Username" autocomplete="off" required>
+        </div>
+        <div class="field"><i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="Password" autocomplete="off" required>
+        </div>
+        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
+            <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="off">
+        </div>
+        <div id="err" class="err"></div>
+        <button class="btn" type="submit" id="submit-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+    </form>
+
+    <div class="foot">NEXUS GLORY BD • BR RANK GLORY SYSTEM</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchTab(m, btn){
+    mode = m;
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("submit-btn").innerHTML = m === "login"
+        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
+        : '<i class="fa-solid fa-user-plus"></i> Create Account';
+    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+    document.getElementById("err").innerText = "";
+    document.getElementById("confirm").value = "";
+}
+
+function getDeviceId(){
+    let id = localStorage.getItem("guild_glory_device_id");
+    if(!id){
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        id = Array.from(bytes, b => b.toString(16).padStart(2,"0")).join("");
+        localStorage.setItem("guild_glory_device_id", id);
+    }
+    return id;
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const err = document.getElementById("err");
+    err.innerText = "";
+
+    if(mode === "register"){
+        const confirm = document.getElementById("confirm").value;
+        if(password !== confirm){
+            err.innerText = "❌ Password doesn't match!";
+            return;
+        }
+    }
+
+    try{
+        const r = await fetch("/api/auth/" + mode, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({
+                username, password,
+                device_id: mode === "register" ? getDeviceId() : ""
+            })
+        });
+        const d = await r.json();
+        if(d.ok){
+            if(mode === "register"){
+                const r2 = await fetch("/api/auth/login", {
+                    method:"POST", headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify({username, password})
+                });
+                const d2 = await r2.json();
+                if(d2.ok){ location.href = "/dashboard"; return; }
+            } else {
+                location.href = "/dashboard"; return;
+            }
+        }
+        err.innerText = d.error || "Failed";
+    }catch(ex){ err.innerText = "Network error"; }
+}
+</script>
+</body>
+</html>
