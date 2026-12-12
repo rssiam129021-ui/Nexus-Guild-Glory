@@ -2758,7 +2758,7 @@ async def api_register(request):
     users[u] = {
         "password": _hash_password(p),
         "is_admin": False,
-        "credits": 20,
+        "credits": 4,
         "guilds": [],
         "device_hash": device_hash,
         "registration_ip": client_ip,
