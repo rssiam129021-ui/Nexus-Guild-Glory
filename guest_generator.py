@@ -70,7 +70,7 @@ class Config:
 
     BRAND = "AIM"
     PASSWORD_PREFIX = "AIM"
-    NICK_PREFIX = "Nᴮᴼ"
+    NICK_PREFIX = "NᴮO"
 
 
 # Regional IP pools for authentic MajorLogin registration
